@@ -1,0 +1,33 @@
+
+from dotenv import load_dotenv
+# Load environment variables from .env file
+load_dotenv()
+# First initialize vLLora before defining any agents
+from vllora.adk import init
+init()
+
+import datetime
+from zoneinfo import ZoneInfo
+from google.adk.agents import Agent
+
+def get_weather(city: str) -> dict:
+    """Get weather information for a city."""
+    if city.lower() != "new york":
+        return {"status": "error", "error_message": f"Weather information for '{city}' is not available."}
+    return {"status": "success", "report": "The weather in New York is sunny with a temperature of 25 degrees Celsius (77 degrees Fahrenheit)."}
+
+def get_current_time(city: str) -> dict:
+    """Get current time for a city."""
+    if city.lower() != "new york":
+        return {"status": "error", "error_message": f"Sorry, I don't have timezone information for {city}."}
+    tz = ZoneInfo("America/New_York")
+    now = datetime.datetime.now(tz)
+    return {"status": "success", "report": f'The current time in {city} is {now.strftime("%Y-%m-%d %H:%M:%S %Z%z")}'}
+
+root_agent = Agent(
+    name="weather_time_agent",
+    model="openai/gpt-4o-mini",
+    description=("Agent to answer questions about the time and weather in a city."),
+    instruction=("You are a helpful agent who can answer user questions about the time and weather in a city."),
+    tools=[get_weather, get_current_time],
+)

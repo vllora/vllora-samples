@@ -1,0 +1,14 @@
+# Core OpenTelemetry dependencies
+opentelemetry-api>=1.18.0
+opentelemetry-sdk>=1.18.0
+opentelemetry-exporter-otlp>=1.18.0
+
+# OpenAI and Agents SDK
+openai
+openai-agents
+
+# OpenInference instrumentation for OpenAI agents
+openinference-instrumentation-openai-agents>=0.1.14
+
+python-dotenv
+vllora[openai]
